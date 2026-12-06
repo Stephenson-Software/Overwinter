@@ -59,6 +59,16 @@ def test_the_journal_is_greyed_until_there_is_something_to_write():
     assert reasonFor(game.ui, "Open your journal") is None
 
 
+def test_opening_the_journal_from_the_bunkroom_goes_there_for_free():
+    game, bunks = scene(Bunks, ["Open your journal"], "bunks")
+    game.state.learn(facts.THE_STORE)
+    progression.catchUp(game.state)
+    assert bunks.run() == "journal"
+    assert game.state.location == "journal"
+    assert game.state.watch == MORNING
+    assert game.state.day == 1
+
+
 def test_the_schedule_is_only_there_to_sit_in_on_in_the_evening():
     game, radio = scene(Radio, ["Quit"], "radio")
     assert radio.run() == "quit"
@@ -107,6 +117,14 @@ def test_looking_over_the_snowmobile_points_at_teos_book_and_costs_a_watch():
     assert shed.run() == "shed"
     assert game.ui.saw("a maintenance book in Teo's careful hand")
     assert game.state.watch == MORNING + 1
+    assert not game.state.facts
+
+
+def test_quitting_from_the_shed_costs_nothing():
+    game, shed = scene(Shed, ["Quit"], "shed")
+    assert shed.run() == "quit"
+    assert game.state.location == "shed"
+    assert game.state.watch == MORNING
     assert not game.state.facts
 
 
@@ -246,6 +264,16 @@ def test_the_hut_after_aksel_has_come_in_is_cold_and_has_nobody_to_talk_to():
     assert "Talk to Aksel" not in game.ui.menus[-1][1]
     assert "the crates are gone" in game.ui.menus[-1][0]
     assert game.ui.saw("Nothing left in it that was not here in 1961.")
+
+
+def test_quitting_from_the_hut_keeps_what_the_door_showed_and_costs_nothing():
+    game, hut = scene(Hut, ["Quit"], "hut")
+    assert hut.run() == "quit"
+    # Finding him is the walk in, not the menu: quitting does not undo it.
+    assert game.state.knows(facts.THE_FIFTH)
+    assert game.state.location == "hut"
+    assert game.state.watch == MORNING
+    assert game.state.day == 1
 
 
 def test_opening_the_station_log_and_closing_it_unread_costs_nothing():
