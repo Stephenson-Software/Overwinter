@@ -100,6 +100,21 @@ def test_a_man_you_had_found_is_not_called_unfound_when_he_walks_in():
         assert "He had his winter" not in aksel, setFlags
 
 
+def test_an_older_save_reads_whether_he_was_found_from_the_day_it_was_learned():
+    for learned, line in (
+        (6, "AKSEL. You had found him"),
+        (15, "AKSEL. He walked in on his own"),
+    ):
+        state = _ended(
+            facts.FIVE_OUT,
+            **{flags.AKSEL_WALKED_IN: True, flags.STORE_EMPTIED_ON: 15}
+        )
+        state.day = learned
+        state.learn(facts.THE_FIFTH)
+        (aksel,) = _starting(State.fromDict(state.toDict()), "AKSEL.")
+        assert aksel.startswith(line), learned
+
+
 def test_saying_five_on_the_strip_is_remembered_and_takes_back_his_winter():
     refusal = "On the strip he asked you to say four"
     for setFlags in (
