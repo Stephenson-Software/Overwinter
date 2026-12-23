@@ -96,10 +96,14 @@ WHOLE_WINTER = "the-whole-winter"
 REMEMBERED = "remembered"
 
 
-def unlock(achievementId):
+def unlock(achievementId, earlier=False):
     """Report one unlock. Idempotent on the service; never raises."""
     try:
-        arcade.unlock(achievementId)
+        if earlier:
+            # credited, but not counted by arcade as reached today
+            arcade.unlock(achievementId, earlier=True)
+        else:
+            arcade.unlock(achievementId)
     except Exception:
         pass
 
@@ -124,11 +128,11 @@ def catchUp(state):
     for factId in state.facts:
         achievementId = FACT_ACHIEVEMENTS.get(factId)
         if achievementId is not None:
-            unlock(achievementId)
+            unlock(achievementId, earlier=True)
     if _knowsEveryClue(state):
-        unlock(WHOLE_WINTER)
+        unlock(WHOLE_WINTER, earlier=True)
     if _rememberedSomething(state):
-        unlock(REMEMBERED)
+        unlock(REMEMBERED, earlier=True)
 
 
 def _rememberedSomething(state):
