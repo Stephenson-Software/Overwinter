@@ -262,6 +262,27 @@ def test_aksel_sends_you_to_marit_until_she_has_told_you_herself():
     assert "Marit signed you off the ship." not in questions(aksel)
 
 
+def test_aksel_at_the_table_does_not_talk_as_if_he_were_in_the_hut():
+    game = FakeGame()
+    aksel = people.aksel(game)
+    assert "the three of you across there" in ask(aksel, "How are you keeping?")
+    assert "He has a stove" in aksel.introduce()
+
+    game.state.akselAt = AKSEL_STATION
+    aksel = people.aksel(game)
+    assert "across there" not in ask(aksel, "How are you keeping?")
+    assert "a chair at your table" in aksel.introduce()
+    assert "than that hut" in ask(aksel, "Why were you out there?")
+
+
+def test_aksel_asked_in_is_still_in_the_hut_until_you_have_crossed():
+    game = FakeGame()
+    aksel = people.aksel(game)
+    assert "than this hut" in ask(aksel, "Why are you out here?")
+    ask(aksel, "Come back to the station with me")
+    assert "the three of you across there" in ask(aksel, "How are you keeping?")
+
+
 def test_aksel_at_the_table_remembers_whether_he_walked_in():
     game = FakeGame()
     aksel = people.aksel(game)

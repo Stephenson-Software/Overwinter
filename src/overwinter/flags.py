@@ -30,6 +30,7 @@ MET_TEO = "metTeo"  # Teo has talked to you once; the fuel check is offered
 GENERATOR_RAN_DRY = "generatorRanDry"  # the storm night, and Dov's hour lost
 STORE_EMPTIED_ON = "storeEmptiedOn"  # the day the store hit zero, if it did
 AKSEL_WALKED_IN = "akselWalkedIn"  # he came to the station on his own
+FOUND_BEFORE_WALK_IN = "foundBeforeWalkIn"  # and you had already met him when he did
 HUNTED_TODAY = "huntedToday"  # one seal a day, at most
 PLANE_ON_STRIP = "planeOnStrip"  # the last morning
 AKSEL_ASKED_TO_STAY = "akselAskedToStay"
@@ -52,6 +53,7 @@ ALL = (
     GENERATOR_RAN_DRY,
     STORE_EMPTIED_ON,
     AKSEL_WALKED_IN,
+    FOUND_BEFORE_WALK_IN,
     HUNTED_TODAY,
     PLANE_ON_STRIP,
     AKSEL_ASKED_TO_STAY,

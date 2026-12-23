@@ -84,6 +84,37 @@ def test_aksel_on_the_five_out_page_follows_how_he_came_to_the_table():
         assert len(_starting(state, line)) == 1, setFlags
 
 
+def test_a_man_you_had_found_is_not_called_unfound_when_he_walks_in():
+    left = "AKSEL. You left him in the hut, as he asked, and the night the store"
+    walkedIn = {flags.AKSEL_WALKED_IN: True, flags.FOUND_BEFORE_WALK_IN: True}
+    cases = [
+        (walkedIn, "AKSEL. You had found him, and never said what you wanted"),
+        (dict(walkedIn, **{flags.LEFT_AKSEL_AT_HUT: True}), left),
+        # A save from before FOUND_BEFORE_WALK_IN still knows he was left.
+        ({flags.AKSEL_WALKED_IN: True, flags.LEFT_AKSEL_AT_HUT: True}, left),
+    ]
+    for setFlags, line in cases:
+        (aksel,) = _starting(_ended(facts.FIVE_OUT, **setFlags), "AKSEL.")
+        assert aksel.startswith(line), setFlags
+        assert "You had not found him" not in aksel, setFlags
+        assert "He had his winter" not in aksel, setFlags
+
+
+def test_an_older_save_reads_whether_he_was_found_from_the_day_it_was_learned():
+    for learned, line in (
+        (6, "AKSEL. You had found him"),
+        (15, "AKSEL. He walked in on his own"),
+    ):
+        state = _ended(
+            facts.FIVE_OUT,
+            **{flags.AKSEL_WALKED_IN: True, flags.STORE_EMPTIED_ON: 15}
+        )
+        state.day = learned
+        state.learn(facts.THE_FIFTH)
+        (aksel,) = _starting(State.fromDict(state.toDict()), "AKSEL.")
+        assert aksel.startswith(line), learned
+
+
 def test_saying_five_on_the_strip_is_remembered_and_takes_back_his_winter():
     refusal = "On the strip he asked you to say four"
     for setFlags in (

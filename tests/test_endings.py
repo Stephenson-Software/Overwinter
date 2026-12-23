@@ -163,6 +163,23 @@ def test_when_the_store_runs_out_aksel_walks_in_on_his_own(scripted):
     assert state.food == 24 - 15
 
 
+def test_aksel_left_at_the_hut_who_walks_in_was_found_on_the_last_page(scripted):
+    script = (
+        _answeringAksel("Stay, then")  # LEFT_AKSEL_AT_HUT
+        + ["Go back across the bay"]
+        + TURN_IN
+        + SLEEP * (PLANE_DAY - 6)
+        + ["He's coming with us", "Quit"]
+    )
+    game, ui = scripted(script)
+    game.play()
+    state = game.state
+    assert state.ending == facts.FIVE_OUT
+    assert state.flags[flags.AKSEL_WALKED_IN] is True
+    assert ui.saw("AKSEL. You left him in the hut, as he asked, and the night")
+    assert not ui.saw("You had not found him")
+
+
 def test_half_rations_need_marits_leave_and_double_the_days(scripted):
     script = (
         DAY_ONE

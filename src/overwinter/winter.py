@@ -132,18 +132,24 @@ def _eat(game, outcome):
         carried = state.akselFood
         state.akselFood = 0
         state.food += carried
-        newly = game.learn(facts.THE_FIFTH)
-        outcome.lines.append(
-            "An hour after supper a man walked in out of the dark with a "
-            "sledge behind him and %s on it. Marit stood up. 'Aksel,' she "
-            "said. Aksel Rue, the cook before you, who has been in the old "
-            "hut across the bay since August with the four crates that are "
-            "not in your store. He put them on the table.%s"
-            % (
-                "what was left of the station's crates" if carried else "nothing much",
-                " Nobody had told you there were five of you." if newly else "",
+        load = "what was left of the station's crates" if carried else "nothing much"
+        if game.learn(facts.THE_FIFTH):
+            outcome.lines.append(
+                "An hour after supper a man walked in out of the dark with a "
+                "sledge behind him and %s on it. Marit stood up. 'Aksel,' she "
+                "said. Aksel Rue, the cook before you, who has been in the old "
+                "hut across the bay since August with the four crates that are "
+                "not in your store. He put them on the table. Nobody had told "
+                "you there were five of you." % load
             )
-        )
+        else:
+            state.flags[flags.FOUND_BEFORE_WALK_IN] = True
+            outcome.lines.append(
+                "An hour after supper Aksel walked in out of the dark with a "
+                "sledge behind him and %s on it. Marit stood up. 'Aksel,' she "
+                "said. He nodded to you, the way you nod to someone you have "
+                "met, and put what he had on the table." % load
+            )
 
 
 def _stormNight(game, outcome):

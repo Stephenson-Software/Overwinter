@@ -118,6 +118,19 @@ def _people(state):
     return lines
 
 
+def _foundBeforeWalkIn(state):
+    """He walked in, and the cook had already met him."""
+    if not state.flags.get(flags.AKSEL_WALKED_IN):
+        return False
+    if state.flags.get(flags.FOUND_BEFORE_WALK_IN):
+        return True
+    # A save from before that flag still has the day he was found, and the
+    # night the store ran out is the night he walked in.
+    found = state.learnedOn(facts.THE_FIFTH)
+    emptied = state.flags.get(flags.STORE_EMPTIED_ON)
+    return found is not None and emptied is not None and found < emptied
+
+
 def _aksel(state):
     # Saying five on the strip is the last thing he will remember, and it
     # undoes "he had his winter" - he did not get the end of it.
@@ -127,6 +140,20 @@ def _aksel(state):
             "AKSEL. You asked him to come in and he came, with his crates on "
             "the sledge, and ate at the table with the rest of you. Dov "
             "learned what was going on at supper that night, from his face."
+        )
+    elif state.flags.get(flags.AKSEL_WALKED_IN) and state.flags.get(
+        flags.LEFT_AKSEL_AT_HUT
+    ):
+        paragraph = (
+            "AKSEL. You left him in the hut, as he asked, and the night the "
+            "store ran out he walked in on his own with what he had left, "
+            "because he had been counting too."
+        )
+    elif _foundBeforeWalkIn(state):
+        paragraph = (
+            "AKSEL. You had found him, and never said what you wanted of him. "
+            "The night the store ran out he walked in on his own, because he "
+            "had been counting too, and settled it himself."
         )
     elif state.flags.get(flags.AKSEL_WALKED_IN):
         paragraph = (
