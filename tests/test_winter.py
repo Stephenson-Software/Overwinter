@@ -108,6 +108,18 @@ def test_an_empty_store_brings_aksel_in_with_what_is_left_of_his_crates():
     assert (game.state.food, game.state.akselFood) == (9, 0)
     assert game.state.knows(facts.THE_FIFTH)
     assert any("there were five" in line for line in outcome.lines)
+    assert flags.FOUND_BEFORE_WALK_IN not in game.state.flags
+
+
+def test_a_man_you_have_met_is_not_introduced_again_when_he_walks_in():
+    game = onTheEveningOf(15)
+    game.state.food = 4
+    game.learn(facts.THE_FIFTH)
+    outcome = winter.advance(game)
+    assert game.state.flags[flags.AKSEL_WALKED_IN] is True
+    assert game.state.flags[flags.FOUND_BEFORE_WALK_IN] is True
+    assert any("Aksel walked in out of the dark" in line for line in outcome.lines)
+    assert not any("the cook before you" in line for line in outcome.lines)
 
 
 def test_an_empty_store_with_aksel_already_at_the_table_is_only_empty():

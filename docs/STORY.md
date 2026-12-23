@@ -29,7 +29,7 @@ That is why your store is short: Marit gave Aksel a share of the station's food.
 
 Fifteen days of food at four, and twenty to the plane. The depot on the headland (from the log, 1958) is worth three days at four once the swollen tins are left behind. A seal, with Aksel at a breathing hole on a still day, is two. Half rations double what is left, once Marit has agreed to it — and she will not agree until you know what she knows. Any two of those close the sum. Bringing Aksel in adds a mouth and his remaining crates, which cancel.
 
-If the count is not closed, the store runs out on the fifteenth night, and an hour after supper Aksel walks in out of the dark with a sledge and whatever is left of his crates, because he had been counting too.
+If the count is not closed, the store runs out on the fifteenth night, and an hour after supper Aksel walks in out of the dark with a sledge and whatever is left of his crates, because he had been counting too. The last page says whether you had found him before that night, and whether you had left him his winter.
 
 ## The choices
 

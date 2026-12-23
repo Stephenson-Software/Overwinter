@@ -128,6 +128,20 @@ def _aksel(state):
             "the sledge, and ate at the table with the rest of you. Dov "
             "learned what was going on at supper that night, from his face."
         )
+    elif state.flags.get(flags.AKSEL_WALKED_IN) and state.flags.get(
+        flags.LEFT_AKSEL_AT_HUT
+    ):
+        paragraph = (
+            "AKSEL. You left him in the hut, as he asked, and the night the "
+            "store ran out he walked in on his own with what he had left, "
+            "because he had been counting too."
+        )
+    elif state.flags.get(flags.FOUND_BEFORE_WALK_IN):
+        paragraph = (
+            "AKSEL. You had found him, and never said what you wanted of him. "
+            "The night the store ran out he walked in on his own, because he "
+            "had been counting too, and settled it himself."
+        )
     elif state.flags.get(flags.AKSEL_WALKED_IN):
         paragraph = (
             "AKSEL. He walked in on his own the night the store ran out, "

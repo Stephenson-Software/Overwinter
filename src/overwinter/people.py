@@ -521,6 +521,22 @@ def teo(game):
 
 def aksel(game):
     state = game.state
+    # Where this conversation is happening. Read once: asked to come in, he
+    # says the rest of it still standing in the hut.
+    atTheStation = state.akselAt == AKSEL_STATION
+
+    def howAreYou():
+        if atTheStation:
+            return (
+                "Warm. (He looks up at the lamp.) It is louder than the hut. "
+                "I had forgotten how much noise people make when they are not "
+                "talking."
+            )
+        return (
+            "Warm. Fed. Read out. (He turns the book over.) Better than the "
+            "three of you across there, I should think, with the lights on "
+            "all night."
+        )
 
     def hisWinter():
         game.learn(facts.AKSELS_WINTER)
@@ -532,7 +548,8 @@ def aksel(game):
             "not winter again. So I came out on the ship as a visitor and I "
             "asked Marit for one more, and she gave it to me. (He looks at "
             "the stove.) There is nobody at home. There is nowhere else I "
-            "would rather be than this hut. That is the whole of it."
+            "would rather be than %s hut. That is the whole of it."
+            % ("that" if atTheStation else "this")
         )
 
     def maritsPart():
@@ -598,16 +615,19 @@ def aksel(game):
     return NPC(
         "Aksel",
         "Aksel Rue. Sixty-seven, four winters at this station as cook, "
-        "not on any list this year. He has a stove, a kettle, and time.",
+        "not on any list this year. He has %s, a kettle, and time."
+        % ("a chair at your table" if atTheStation else "a stove"),
         [
             {
                 "question": "How are you keeping?",
-                "response": "Warm. Fed. Read out. (He turns the book over.) "
-                "Better than the three of you across there, I should think, "
-                "with the lights on all night.",
+                "response": howAreYou,
             },
             {
-                "question": "Why are you out here?",
+                "question": (
+                    "Why were you out there?"
+                    if atTheStation
+                    else "Why are you out here?"
+                ),
                 "response": hisWinter,
                 "condition": lambda: not state.knows(facts.AKSELS_WINTER),
             },
