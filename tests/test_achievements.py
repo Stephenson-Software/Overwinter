@@ -26,11 +26,24 @@ from test_game import (
 )
 
 
+class Unlocks(list):
+    """The ids reported to arcade; `earlier` has those a loaded save had already earned."""
+
+    def __init__(self):
+        super().__init__()
+        self.earlier = []
+
+    def __call__(self, achievementId, earlier=False):
+        self.append(achievementId)
+        if earlier:
+            self.earlier.append(achievementId)
+
+
 @pytest.fixture
 def unlocked(monkeypatch):
     """Record every tak.arcade.unlock call instead of making it."""
-    calls = []
-    monkeypatch.setattr(achievements.arcade, "unlock", calls.append)
+    calls = Unlocks()
+    monkeypatch.setattr(achievements.arcade, "unlock", calls)
     return calls
 
 
@@ -190,6 +203,8 @@ def test_catch_up_only_reads_the_state(unlocked):
     assert "the-whole-winter" in unlocked
     assert "his-choice" in unlocked
     assert "remembered" in unlocked
+    # credited, but not as reached today
+    assert unlocked.earlier == list(unlocked)
 
 
 def test_an_unlock_that_raises_never_reaches_the_game(monkeypatch):
