@@ -135,7 +135,7 @@ def test_each_place_is_drawn_with_its_own_still(monkeypatch):
         return ui
 
     monkeypatch.setattr(gameModule, "createUserInterface", fakeCreate)
-    holder["script"] = ["Create New Save", "Go to the radio room", "Quit"]
+    holder["script"] = ["Start a new game", "Go to the radio room", "Quit"]
     game = Overwinter()
     ui = holder["ui"]
     seen = []

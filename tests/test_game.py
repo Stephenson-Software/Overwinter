@@ -16,7 +16,7 @@ TURN_IN = ["Go to the bunkroom", "Turn in"]
 SLEEP = ["Turn in"]
 
 DAY_ONE = [
-    "Create New Save",
+    "Start a new game",
     "Count the store",  # THE_STORE; watch 1
     "Go to the radio room",
     "Talk to Dov",
@@ -191,7 +191,7 @@ def test_a_saved_winter_resumes_where_it_was(scripted):
 
 
 def test_the_new_game_opens_on_the_premise_once(scripted):
-    game, ui = scripted(["Create New Save", "Count the store", "Quit"])
+    game, ui = scripted(["Start a new game", "Count the store", "Quit"])
     game.play()
     assert ui.dialogues[0].startswith("Cape Ferrin weather station.")
     game2, ui2 = scripted(["Load Slot 1", "Quit"])
@@ -200,7 +200,7 @@ def test_the_new_game_opens_on_the_premise_once(scripted):
 
 
 def test_the_header_runs_on_every_menu_and_shows_the_count_once_known(scripted):
-    game, ui = scripted(["Create New Save", "Count the store", "Quit"])
+    game, ui = scripted(["Start a new game", "Count the store", "Quit"])
     game.play()
     assert ui.headers[1]["title"] == "Overwinter - Day 1 of 20"
     assert not any("Food" in str(chip) for chip in ui.headers[1]["chips"])
@@ -215,7 +215,7 @@ def test_quitting_the_save_menu_still_cleans_up(scripted):
 
 
 def test_a_damaged_save_is_kept_aside_and_a_fresh_winter_starts(scripted, tmp_path):
-    game, ui = scripted(["Create New Save", "Quit"])
+    game, ui = scripted(["Start a new game", "Quit"])
     game.play()
     path = game.saveFileManager.get_save_path("save.json")
     with open(path, "w") as f:
@@ -233,7 +233,7 @@ def test_a_damaged_save_is_kept_aside_and_a_fresh_winter_starts(scripted, tmp_pa
 def test_a_damaged_save_that_cannot_be_copied_aside_says_so(scripted, monkeypatch):
     from overwinter import game as gameModule
 
-    game, ui = scripted(["Create New Save", "Quit"])
+    game, ui = scripted(["Start a new game", "Quit"])
     game.play()
     path = game.saveFileManager.get_save_path("save.json")
     damagedText = '{"version": 1, "day": "seven"}'
@@ -264,7 +264,7 @@ def test_with_no_free_slot_a_damaged_save_is_not_overwritten(scripted, monkeypat
     def refuse(source, destination):
         raise OSError("read-only")
 
-    game, ui = scripted(["Create New Save", "Quit"])
+    game, ui = scripted(["Start a new game", "Quit"])
     game.play()
     path = game.saveFileManager.get_save_path("save.json")
     with open(path, "w") as f:
@@ -288,7 +288,7 @@ def test_a_save_that_fails_halfway_leaves_the_old_one(scripted, monkeypatch):
         saveFile.write("{")
         raise OSError("no space left")
 
-    game, ui = scripted(["Create New Save", "Quit"])
+    game, ui = scripted(["Start a new game", "Quit"])
     game.play()
     path = game.saveFileManager.get_save_path("save.json")
     with open(path) as f:
@@ -302,7 +302,7 @@ def test_a_save_that_fails_halfway_leaves_the_old_one(scripted, monkeypatch):
 
 
 def test_a_save_in_a_place_the_game_no_longer_has_resumes_in_the_galley(scripted):
-    game, ui = scripted(["Create New Save", "Count the store", "Quit"])
+    game, ui = scripted(["Start a new game", "Count the store", "Quit"])
     game.play()
     path = game.saveFileManager.get_save_path("save.json")
     with open(path) as f:
