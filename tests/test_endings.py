@@ -110,7 +110,7 @@ def test_walking_away_from_dov_is_sending_it(scripted):
 def test_sunniva_is_the_other_reason_dov_will_wait(scripted):
     # Sit in on the evening schedule first (day 1, evening), then day 5.
     dayOne = [
-        "Create New Save",
+        "Start a new game",
         "Count the store",
         "Cook the meal",  # -> evening
         "Go to the radio room",
@@ -135,7 +135,7 @@ def test_sunniva_is_the_other_reason_dov_will_wait(scripted):
 def test_never_crossing_the_bay_still_answers_the_count(scripted):
     # Count the store, read nothing, sleep through the winter. The store
     # runs out on the fifteenth night and the answer walks in by itself.
-    script = ["Create New Save", "Count the store"] + TURN_IN + SLEEP * 18 + ["Quit"]
+    script = ["Start a new game", "Count the store"] + TURN_IN + SLEEP * 18 + ["Quit"]
     game, ui = scripted(script)
     game.play()
     state = game.state
@@ -149,7 +149,7 @@ def test_never_crossing_the_bay_still_answers_the_count(scripted):
 
 
 def test_when_the_store_runs_out_aksel_walks_in_on_his_own(scripted):
-    script = ["Create New Save", "Count the store"] + TURN_IN + SLEEP * 14 + ["Quit"]
+    script = ["Start a new game", "Count the store"] + TURN_IN + SLEEP * 14 + ["Quit"]
     game, ui = scripted(script)
     game.play()
     state = game.state
@@ -216,7 +216,7 @@ def test_half_rations_need_marits_leave_and_double_the_days(scripted):
 
 def test_half_rations_are_refused_before_marits_arithmetic_is_known(scripted):
     script = [
-        "Create New Save",
+        "Start a new game",
         "Count the store",
         "Go to Marit's office",
         "Talk to Marit",
@@ -262,7 +262,7 @@ def test_covering_for_teo_lets_the_generator_run_dry_on_the_storm_night(scripted
 
 
 def test_the_storm_shuts_the_strip_and_the_shed(scripted):
-    script = ["Create New Save"] + TURN_IN + SLEEP * 6 + ["Go to the galley", "Quit"]
+    script = ["Start a new game"] + TURN_IN + SLEEP * 6 + ["Go to the galley", "Quit"]
     game, ui = scripted(script)
     game.play()
     assert game.state.day == 8

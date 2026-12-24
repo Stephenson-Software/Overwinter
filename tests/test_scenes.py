@@ -155,7 +155,7 @@ def test_the_first_morning_count_is_the_store_as_landed():
 
 def test_a_first_count_put_off_a_week_says_what_is_left(scripted):
     script = (
-        ["Create New Save"]
+        ["Start a new game"]
         + TURN_IN
         + SLEEP * 5
         + ["Go to the galley", "Count the store", "Quit"]

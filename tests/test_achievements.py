@@ -159,7 +159,7 @@ def test_every_declared_achievement_is_reached_by_some_route(scripted, unlocked)
 
 
 def test_a_new_game_reports_nothing_before_anything_happens(scripted, unlocked):
-    game, ui = scripted(["Create New Save", "Quit"])
+    game, ui = scripted(["Start a new game", "Quit"])
     game.play()
     assert unlocked == []
 
